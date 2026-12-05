@@ -161,8 +161,8 @@ mod tests {
         let dest = d.path().join("arrivee");
         let p = plan(&src, &dest).unwrap();
         assert_eq!(p.len(), 2);
-        assert!(p.iter().all(|f| f.dst.starts_with(dest.to_str().unwrap())));
-        assert!(p.iter().any(|f| f.dst.ends_with("Film.2020.1080p/Subs/fr.srt")));
+        assert!(p.iter().all(|f| Path::new(&f.dst).starts_with(&dest)));
+        assert!(p.iter().any(|f| Path::new(&f.dst).ends_with(Path::new("Film.2020.1080p").join("Subs").join("fr.srt"))));
         // essai à blanc : le plan ne crée rien
         assert!(!dest.exists());
     }
