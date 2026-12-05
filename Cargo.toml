@@ -1,0 +1,25 @@
+[package]
+name = "kesal-demandes"
+version = "0.1.0"
+edition = "2021"
+description = "Demandes de films et séries pour vos invités Plex : disponibilité en direct, demandes limitées, suivi de l'avancement"
+license = "GPL-3.0-or-later"
+
+[dependencies]
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+axum = { version = "0.7", features = ["multipart"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "sync", "fs"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "multipart", "cookies"] }
+getrandom = "0.2"
+deunicode = "1"
+percent-encoding = "2"
+
+[profile.release]
+strip = true
+lto = true
+
+[dev-dependencies]
+tempfile = "3"

@@ -1,0 +1,8 @@
+target/
+data/
+*.key
+.env
+config.local.*
+secrets.json
+state.json
+.claude/

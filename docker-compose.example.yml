@@ -1,0 +1,21 @@
+# Exemple. Adaptez les adresses, les chemins et le PUID:PGID.
+services:
+  demandes:
+    image: ghcr.io/keketrial/kesal-demandes:latest   # ou « build: . » pour construire vous-même
+    container_name: kesal-demandes
+    restart: unless-stopped
+    user: "1000:1000"                  # PUID:PGID du compte qui possède les dossiers ci-dessous
+    ports:
+      - "3060:3060"
+    volumes:
+      - ./data:/data                   # réglages (config.toml), clés (secrets.json), état
+      # Dossier d'arrivée de kesal-rangeur et dossier adulte (si vous voulez que l'appli y copie les fichiers) :
+      - /chemin/vers/arrivee:/arrivee
+      - /chemin/vers/adulte:/adulte
+      # Dossier de téléchargement de qBittorrent, en lecture seule (l'appli ne modifie jamais la source) :
+      - /chemin/vers/torrents:/torrents:ro
+    environment:
+      KESAL_CONFIG: /data/config.toml
+      # Les clés peuvent aussi venir d'ici plutôt que de l'écran Réglages :
+      # KESAL_TMDB_KEY: ""
+      # KESAL_PLEX_TOKEN: ""

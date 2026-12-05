@@ -1,0 +1,17 @@
+# Image « rapide » pour les publications : réutilise les programmes déjà compilés (linux musl, statiques)
+# au lieu de recompiler sous émulation. Le Dockerfile normal reste celui à utiliser pour construire soi-même.
+FROM alpine:3.20
+RUN apk add --no-cache tini ca-certificates
+ARG TARGETARCH
+COPY bin/${TARGETARCH}/kesal-demandes /usr/local/bin/kesal-demandes
+ENV KESAL_CONFIG=/data/config.toml \
+    KESAL_BIND=0.0.0.0:3060
+WORKDIR /data
+VOLUME /data
+EXPOSE 3060
+LABEL org.opencontainers.image.source="https://github.com/keketrial/kesal-demandes" \
+      org.opencontainers.image.licenses="GPL-3.0-only" \
+      org.opencontainers.image.description="Demandes de films et séries pour vos invités Plex"
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s CMD wget -qO- http://127.0.0.1:3060/healthz >/dev/null || exit 1
+ENTRYPOINT ["/sbin/tini", "--", "kesal-demandes"]
+CMD ["serve"]
